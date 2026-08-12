@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>810の素材置き場 | "あげるわあなたに"</title>
+    
+    <!-- Google Fonts: 'M PLUS Rounded 1c' (Weight 100 to 900) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@100;300;400;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* 
+         * Design System: Rounded Soft-Minimalism
+         */
+        
+        :root {
+            --bg-page: #fcfcfd;
+            --bg-card: #ffffff;
+            --bg-container: #f8fafc;
+            --text-primary: #1e293b;
+            --text-hover: #334155;
+            --text-subtitle: #64748b;
+            --text-hint: #94a3b8;
+            --border-color: #f1f5f9;
+            --accent-primary: #2563eb;
+            --danger-color: #ef4444;
+            
+            --shadow-card: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            --shadow-small: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-primary);
+            padding: 20px;
+        }
+
+        /* Layout & Geometry: Card */
+        .card {
+            background-color: var(--bg-card);
+            width: 100%;
+            max-width: 500px; /* コメント欄が見やすいように少し広げました */
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-card);
+        }
+
+        /* Typography & Hierarchy */
+        h1 {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-weight: 300;
+            font-size: 0.85rem;
+            color: var(--text-subtitle);
+            text-align: center;
+            line-height: 1.5;
+            margin-bottom: 32px;
+        }
+
+        /* Input / Display Container */
+        .file-display {
+            background-color: var(--bg-container);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .file-display:hover {
+            box-shadow: var(--shadow-small);
+        }
+
+        .file-icon {
+            width: 48px;
+            height: 48px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: var(--shadow-small);
+            color: var(--text-primary);
+        }
+
+        .file-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .file-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .file-name {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            letter-spacing: 0.02em;
+        }
+
+        .file-hint {
+            font-weight: 100;
+            font-size: 0.75rem;
+            color: var(--text-hint);
+        }
+
+        /* Interactive Elements: Button */
+        .btn-download {
+            display: block;
+            width: 100%;
+            background-color: var(--text-primary);
+            color: #ffffff;
+            text-decoration: none;
+            text-align: center;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            box-shadow: var(--shadow-small);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-download:hover {
+            background-color: var(--text-hover);
+        }
+
+        .btn-download:active {
+            transform: scale(0.96);
+        }
+
+        .btn-download:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        /* --- ここから追加・変更したコメント機能のCSS --- */
+        .comments-section {
+            margin-top: 32px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 24px;
+        }
+
+        .comments-section h2 {
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .comment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .comment-item {
+            background-color: var(--bg-container);
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .comment-username {
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        .btn-delete {
+            background: none;
+            border: none;
+            color: var(--text-hint);
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .btn-delete:hover {
+            color: var(--danger-color);
+        }
+
+        .comment-text {
+            font-size: 0.95rem;
+            color: var(--text-hover);
+            margin-bottom: 12px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .comment-actions {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn-action {
+            background: none;
+            border: none;
+            color: var(--text-subtitle);
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: color 0.2s;
+            font-family: inherit;
+        }
+
+        .btn-action:hover {
+            color: var(--text-primary);
+        }
+
+        .comment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .comment-form input,
+        .comment-form textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-container);
+            font-family: inherit;
+            color: var(--text-primary);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .comment-form input:focus,
+        .comment-form textarea:focus {
+            border-color: var(--accent-primary);
+        }
+
+        .comment-form textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn-submit {
+            background-color: var(--accent-primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #1d4ed8;
+        }
+        /* ------------------------------------------- */
+
+        /* Micro-feedback: Floating Toast */
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: var(--text-primary);
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 400;
+            font-size: 0.85rem;
+            opacity: 0;
+            pointer-events: none;
+            box-shadow: var(--shadow-card);
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>File Ready</h1>
+        <p class="subtitle">要求されたファイルの準備が完了しました。<br>以下のボタンからダウンロードを実行してください。</p>
+
+        <div class="file-display">
+            <div class="file-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="12" y1="18" x2="12" y2="12"></line>
+                    <polyline points="9 15 12 18 15 15"></polyline>
+                </svg>
+            </div>
+            <div class="file-info">
+                <div class="file-name">2026YajuDay.zip</div>
+                <div class="file-hint">ZIP Archive / セキュリティ未検証</div>
+            </div>
+        </div>
+
+        <a href="2026YajuDay.zip" download="2026YajuDay.zip" class="btn-download" id="downloadBtn">2026YajuDay.zipをダウンロード</a>
+
+        <!-- コメントセクション -->
+        <div class="comments-section">
+            <h2>コメント</h2>
+            <div class="comment-list" id="commentList">
+                <!-- JavaScriptでここにコメントが追加されます -->
+            </div>
+            
+            <div class="comment-form">
+                <input type="text" id="usernameInput" placeholder="名前 (任意)" value="名無し">
+                <textarea id="commentInput" placeholder="コメントを入力..."></textarea>
+                <button class="btn-submit" id="submitBtn">投稿する</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">ダウンロードを開始しました</div>
+
+    <script>
+        // ダウンロードボタンのトースト処理
+        document.getElementById('downloadBtn').addEventListener('click', function() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(function() {
+                toast.classList.remove('show');
+            }, 3000);
+        });
+
+        // コメント機能の処理
+        const submitBtn = document.getElementById('submitBtn');
+        const usernameInput = document.getElementById('usernameInput');
+        const commentInput = document.getElementById('commentInput');
+        const commentList = document.getElementById('commentList');
+
+        function createComment(username, text) {
+            // 要素の作成
+            const commentItem = document.createElement('div');
+            commentItem.className = 'comment-item';
+
+            // リアクションカウント用の変数
+            let countLike = 0;
+            let countDislike = 0;
+            let countYaju = 0;
+
+            // ヘッダー (名前と削除ボタン)
+            const header = document.createElement('div');
+            header.className = 'comment-header';
+            
+            const nameEl = document.createElement('span');
+            nameEl.className = 'comment-username';
+            nameEl.textContent = username;
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.className = 'btn-delete';
+            deleteBtn.textContent = '削除';
+            deleteBtn.onclick = () => commentItem.remove(); // 削除機能
+
+            header.appendChild(nameEl);
+            header.appendChild(deleteBtn);
+
+            // コメント本文
+            const textEl = document.createElement('div');
+            textEl.className = 'comment-text';
+            textEl.textContent = text;
+
+            // アクション (返信, いいね, わるいね, 野獣先輩)
+            const actions = document.createElement('div');
+            actions.className = 'comment-actions';
+
+            const replyBtn = document.createElement('button');
+            replyBtn.className = 'btn-action';
+            replyBtn.textContent = '💬 返信';
+            replyBtn.onclick = () => {
+                // メンション機能
+                commentInput.value = `@${username} ` + commentInput.value;
+                commentInput.focus();
+            };
+
+            const likeBtn = document.createElement('button');
+            likeBtn.className = 'btn-action';
+            likeBtn.innerHTML = `👍 <span>${countLike}</span>`;
+            likeBtn.onclick = () => {
+                countLike++;
+                likeBtn.querySelector('span').textContent = countLike;
+            };
+
+            const dislikeBtn = document.createElement('button');
+            dislikeBtn.className = 'btn-action';
+            dislikeBtn.innerHTML = `👎 <span>${countDislike}</span>`;
+            dislikeBtn.onclick = () => {
+                countDislike++;
+                dislikeBtn.querySelector('span').textContent = countDislike;
+            };
+
+            const yajuBtn = document.createElement('button');
+            yajuBtn.className = 'btn-action';
+            yajuBtn.innerHTML = `🕶️ <span>${countYaju}</span>`;
+            yajuBtn.onclick = () => {
+                countYaju++;
+                yajuBtn.querySelector('span').textContent = countYaju;
+            };
+
+            actions.appendChild(replyBtn);
+            actions.appendChild(likeBtn);
+            actions.appendChild(dislikeBtn);
+            actions.appendChild(yajuBtn);
+
+            // 要素を組み立てる
+            commentItem.appendChild(header);
+            commentItem.appendChild(textEl);
+            commentItem.appendChild(actions);
+
+            return commentItem;
+        }
+
+        // 投稿ボタンのイベントリスナー
+        submitBtn.addEventListener('click', () => {
+            const rawUsername = usernameInput.value.trim();
+            const username = rawUsername === '' ? '名無し' : rawUsername;
+            const text = commentInput.value.trim();
+
+            if (text === '') {
+                alert('コメントを入力してください。');
+                return;
+            }
+
+            const newComment = createComment(username, text);
+            commentList.appendChild(newComment); // リストの末尾に追加
+            
+            // コメント入力をクリアし、一番下までスクロール
+            commentInput.value = '';
+            commentList.scrollTop = commentList.scrollHeight;
+        });
+    </script>
+</body>
+</html>
